@@ -39,3 +39,4 @@
 使用 Node.js 24 在项目根目录执行 `node test-release.mjs`。测试使用模拟记录，无需连接小红书。运行扩展无需 Node.js。目录中的 brand.png 是图标母版。反馈时请使用模拟内容并移除所有链接参数。
 
 本项目基于 [RedCaChe](https://github.com/ValerieTse/RedCaChe) 独立维护，感谢 RedCache contributors。与小红书及原项目无官方隶属关系。
+实际操作中未涉及隐私设置，测试暂未发现封号，外挂风险
