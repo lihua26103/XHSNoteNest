@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "XHSNoteNest",
+  "version": "1.0.0",
+  "description": "整理小红书点赞与收藏，把原帖摘录写成自己的专题笔记。数据保存在本机。",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "XHSNoteNest · 整理本页",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

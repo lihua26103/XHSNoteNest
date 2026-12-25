@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>XHSNoteNest</title><link rel="stylesheet" href="ui.css"><body class="mini">
+<header class="mast"><div class="word"><img src="icons/icon48.png" alt=""><b>XHS<span>NoteNest</span></b></div><a href="privacy.html" target="_blank" rel="noopener">本机存储 · 隐私说明 ↗</a></header>
+<section class="capture">
+<h2>整理当前列表</h2>
+<p>打开小红书个人主页，选择对应的列表。每次最多预览 20 条新帖，自动跳过已入库内容。</p>
+<div class="source"><select id=kind aria-label="列表来源"><option>点赞</option><option>收藏</option></select> <button id=scan>预览本页</button><button id=stopScan hidden>停止翻页</button></div>
+<p id=msg role=status></p><div id=report role=status hidden></div><div id=list></div><button hidden id=save>确认存到本机</button> </section>
+<div class="shortcut"><button class=light id=show>打开资料库</button></div>
+<details id=features><summary>功能开关 <small id=switchCount></small></summary><div id=switches></div><small>取消点赞前需确认所选帖子。连续翻页最多滚动 5 次，关闭弹窗即停止后续滚动。</small></details><div id=actions></div><section id=hearts hidden><button id=heartClose class=light>关闭</button><strong>取消点赞</strong><p id=heartStatus role=status></p><div id=heartSelection hidden><label><input type=checkbox id=heartAll>全选本次列表</label><span id=heartCount role=status></span></div><div id=heartItems></div><button id=heartGo hidden>确认取消所选点赞</button><button id=heartStop hidden>停止后续操作</button></section>
+<script type=module src="popup.js"></script></body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang=zh-CN>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<link rel=icon href="icons/icon48.png">
+<title>XHSNoteNest · 我的灵感库</title>
+<link rel=stylesheet href="ui.css">
+<body>
+<main>
+<header class="mast">
+<div class="word">
+<img src="icons/icon48.png" alt="">
+<b>XHS<span>NoteNest</span>
+</b>
+</div>
+<a href="privacy.html" target="_blank" rel="noopener">本机存储 · 隐私说明 ↗</a>
+</header>
+<nav id=knav aria-label="知识管理">
+<button data-pane=lib>原帖资料库</button>
+<button data-pane=inbox>知识中转站</button>
+<button data-pane=topics>专题知识库</button>
+<button data-pane=notes>我的笔记</button>
+</nav>
+<section id=knowledge hidden>
+<div class=kh>
+<h1 id=kheading>
+</h1>
+<button id=knew>＋ 写笔记</button>
+</div>
+<p id=kintro>
+</p>
+<div class=tools>
+<input type=search id=ksearch placeholder="搜索标题、正文、专题或标签">
+<select id=kfilter aria-label=专题>
+</select>
+<button id=ksum class=light>合并笔记</button>
+<button id=kbulk hidden disabled>删除选中</button>
+<button id=kbin class=light hidden>回收站</button>
+</div>
+<p id=kstatus role=status>
+</p>
+<div id=klist>
+</div>
+</section>
+<dialog id=kedit aria-label="编辑笔记">
+<div class=kh>
+<h2 id=klabel>编辑笔记</h2>
+<button id=kclose class=light>关闭</button>
+</div>
+<div id=ksources>
+</div>
+<label>笔记标题<input id=ktitle placeholder="给这条知识起个名字">
+</label>
+<div class=kpair>
+<label>专题<input id=ktopic list=kgroups placeholder="输入或选择专题，如 IP 设计">
+<datalist id=kgroups>
+</datalist>
+</label>
+<label>标签<input id=ktags placeholder="用逗号或顿号分隔">
+</label>
+</div>
+<label>笔记<textarea rows=10 id=kraw placeholder="写下笔记，或粘贴原文和整理好的要点…"></textarea>
+</label>
+<div class=kactions id=kfooter>
+<button id=ksave>保存到我的笔记</button>
+<button id=klater class=light>暂存中转站</button>
+<button id=kexport class=light>导出 Markdown</button>
+</div>
+<p id=kerror role=alert>
+</p>
+</dialog>
+<section id=library>
+<div class="kh">
+<h1>点赞与收藏</h1>
+<button id=createCategory>＋ 新增分类</button>
+<button id=manage class=light>管理分类</button>
+</div>
+<p>一键整理按标题分类，保留手动设置。勾选后只处理选中项，删除仅影响本机。</p>
+<div class=tools>
+<select id=origin>
+<option value="">全部来源</option>
+<option>点赞</option>
+<option>收藏</option>
+</select>
+<select id=cat aria-label="分类">
+</select>
+<dialog id=editor aria-labelledby=edTitle>
+<div class=edHead>
+<h2 id=edTitle>管理分类</h2>
+<button id=done class=light>关闭</button>
+</div>
+<p>新增分类后可直接手动选择，也可以设置关键词，让新笔记自动归类。</p>
+<div class=edHead id=rulePicker>
+<select id=categoryList aria-label="选择要编辑的分类">
+</select>
+<button id=newCat class=light>＋ 新增分类</button>
+</div>
+<form id=catForm>
+<label>分类名称<input id=catName required maxlength=30 placeholder="例如　灵感素材">
+</label>
+<label>匹配关键词<textarea id=words rows=4 placeholder="例如　海报，字体，排版"></textarea>
+</label>
+<small>每行一个词，也可以用逗号或顿号分隔。留空时只用于手动分类。</small>
+<div id=terms aria-label="已输入的关键词">
+</div>
+<p id=matches aria-live=polite>
+</p>
+<p id=catError role=alert>
+</p>
+<div class=edHead>
+<button id=deleteCat type=button class=danger>删除空分类</button>
+<button id=saveCat>保存分类</button>
+</div>
+</form>
+<p>匹配词数相同时，优先采用最近设置的分类。已入库笔记需点击「一键整理」才会重新分类，手动分类不变。</p>
+</dialog>
+<select id=state>
+<option value="">全部状态</option>
+<option value=unreviewed>待整理</option>
+<option value=keep>保留</option>
+<option value=archive>已归档</option>
+</select>
+<input type=search aria-label="搜索资料库" id=q placeholder="搜索标题、作者或备注">
+<button id=export>导出筛选结果 CSV</button>
+</div>
+<details>
+<summary>通过链接添加原帖</summary>
+<p>每行一条，输入标题和完整网页链接。仅支持 www.xiaohongshu.com 的笔记长链接，不支持短链接。</p>
+<textarea id=links placeholder="海报设计 https://www.xiaohongshu.com/explore/…"></textarea>
+<select id=src>
+<option>点赞</option>
+<option>收藏</option>
+</select> <button id=add>保存到本机</button>
+<p id=notice>
+</p>
+</details>
+<div class=batch>
+<label>
+<input type=checkbox id=all>全选当前结果</label>
+<span id=selected>
+</span>
+<button id=sendKnowledge disabled>加入中转站</button>
+<button id=organize title="根据标题整理已选或筛选出的笔记，保留手动分类">一键整理</button>
+<button class=danger id=remove disabled>批量删除</button>
+<button id=trash class=light>回收站</button>
+<button class=danger id=empty hidden disabled>永久删除已选</button>
+</div>
+<p id=result role=status>
+</p>
+<p id=count>
+</p>
+<div id=localReport hidden>
+</div>
+<section id=grid>
+</section>
+</section>
+</main>
+<script type=module src="dashboard.js">
+</script>
+</body>
+</html>

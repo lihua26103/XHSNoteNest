@@ -1,0 +1,13 @@
+*.zip
+*.csv
+*.log
+*.sqlite*
+*.pem
+*.crx
+.env*
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
+profile/
+exports/

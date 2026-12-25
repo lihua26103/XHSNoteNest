@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {changePosts} from './extension/src/lib/db.js';
+import {suggest,coverUrl} from './extension/store.js';
+import {classificationDefs} from './extension/src/lib/classifier.js';
+const defs=classificationDefs({custom_categories:[{name:'品牌与平面',keywords:['排版']}]});
+const p={title:'海报排版',category:'Design'};
+assert.equal(suggest(p,defs),'品牌与平面');
+assert.equal(suggest({...p,category_is_manual:true},defs),'Design');
+assert.equal(coverUrl('https://abc.xhscdn.com/test'),'https://abc.xhscdn.com/test');
+assert.equal(coverUrl('https://abc.xhscdn.com.example.org/test'),'');
+const m=new Map([[1,{id:1,my_notes:'a'}],[2,{id:2}]]);
+globalThis.indexedDB={open(){const req={result:{close(){},transaction(){let t={objectStore:()=>({get(id){let r={result:m.get(id)};queueMicrotask(()=>r.onsuccess());return r},put(p){m.set(p.id,p)},delete(id){m.delete(id)}})};queueMicrotask(()=>queueMicrotask(()=>t.oncomplete()));return t}}};queueMicrotask(()=>req.onsuccess());return req}};
+assert.equal(await changePosts([1,1,3],()=>({deleted_at:1})),1);
+assert.equal(m.get(1).deleted_at,1);assert(!m.get(2).deleted_at);
+await changePosts([1],()=>({deleted_at:null}));assert.equal(m.get(1).my_notes,'a');assert(!m.get(1).deleted_at);
+console.log('PASS: manual overrides, category priority, cover host limits, selected soft delete and restore in mock storage');
